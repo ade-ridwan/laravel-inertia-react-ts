@@ -1,58 +1,152 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Inertia React TypeScript Starter
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern full-stack Laravel starter template with **Inertia.js**, **React 18**, and **TypeScript** pre-configured.
 
-## About Laravel
+## Tech Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend**: Laravel 12
+- **Frontend**: React 18 + TypeScript
+- **Routing**: Inertia.js
+- **Styling**: Tailwind CSS 4
+- **Build Tool**: Vite 7
+- **API Auth**: Laravel Sanctum
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requirements
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2+
+- Node.js 18+
+- Composer
 
-## Learning Laravel
+## Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 1. Clone the repository
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+git clone https://github.com/ade-ridwan/laravel-inertia-react-ts.git
+cd laravel-inertia-react-ts
+```
 
-## Laravel Sponsors
+### 2. Install dependencies
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+composer install
+npm install
+```
 
-### Premium Partners
+### 3. Environment setup
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-## Contributing
+### 4. Database setup
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+# Configure your database in .env, then run:
+php artisan migrate
+```
 
-## Code of Conduct
+### 5. Build assets
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+npm run build
+```
 
-## Security Vulnerabilities
+## Development
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Run the development server with hot reload:
+
+```bash
+# Option 1: Run all services together
+composer run dev
+
+# Option 2: Run separately
+php artisan serve    # Terminal 1
+npm run dev          # Terminal 2
+```
+
+Visit **http://localhost:8000** to see your app.
+
+## Project Structure
+
+```
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   └── Api/           # API Controllers
+│   │   └── Middleware/
+│   │       └── HandleInertiaRequests.php
+│   ├── Repositories/          # Repository pattern
+│   │   ├── Contracts/
+│   │   └── BaseRepository.php
+│   └── Services/              # Service layer
+│       └── BaseService.php
+├── resources/
+│   ├── js/
+│   │   ├── layouts/           # React layout components
+│   │   ├── pages/             # Inertia page components
+│   │   ├── types/             # TypeScript type definitions
+│   │   └── app.tsx            # Application entry point
+│   └── views/
+│       └── app.blade.php      # Root Blade template
+├── routes/
+│   ├── web.php                # Web routes (Inertia)
+│   └── api.php                # API routes
+├── tsconfig.json              # TypeScript config
+└── vite.config.ts             # Vite config
+```
+
+## Path Aliases
+
+Use `@/` as an alias for `resources/js/`:
+
+```tsx
+import AppLayout from '@/layouts/AppLayout';
+import { MyComponent } from '@/components/MyComponent';
+```
+
+## Creating Pages
+
+Create new pages in `resources/js/pages/`:
+
+```tsx
+// resources/js/pages/About.tsx
+import AppLayout from '@/layouts/AppLayout';
+
+export default function About() {
+    return (
+        <AppLayout title="About">
+            <h1>About Page</h1>
+        </AppLayout>
+    );
+}
+```
+
+Add a route in `routes/web.php`:
+
+```php
+Route::get('/about', fn() => Inertia::render('About'));
+```
+
+## API Architecture
+
+The project includes a structured API setup:
+
+- **Controllers**: `app/Http/Controllers/Api/V1/`
+- **Resources**: `app/Http/Resources/`
+- **Requests**: `app/Http/Requests/Api/`
+- **Routes**: `routes/api.php`
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start Vite dev server |
+| `npm run build` | Build for production |
+| `composer run dev` | Start all dev servers |
+| `composer run test` | Run tests |
+| `php artisan serve` | Start Laravel server |
 
 ## License
 
